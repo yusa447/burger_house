@@ -238,6 +238,8 @@ Bu proje;
 - SQLite CRUD işlemleri,
 - transaction kullanımı,
 - mobil sipariş akışı,
-- admin paneli geliştirme
+- admin paneli geliştirme ve admin şifresi
 
 konularını uygulamalı olarak göstermek amacıyla hazırlanmıştır.
+
+proje başlangıcı:16.09.2026 - proje bitişi:30.09.2026
