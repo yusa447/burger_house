@@ -102,7 +102,7 @@ Kullanıcı adı: admin
 
 `Online Kart` seçeneği yalnızca demo amaçlı form doğrulaması içerir.
 
-Kart numarası, son kullanma tarihi ve CVV bilgileri SQLite veritabanına kaydedilmez ve gerçek bir ödeme sağlayıcısına gönderilmez.
+Kart numarası, son kullanma tarihi ve CVV bilgileri SQLite veritabanına kaydedilmez ve gerçek bir ödeme sağlayıcısına gönderilmez. **Gerçek kart veya kişisel iletişim bilgileri girmeyin; yalnızca örnek test verileri kullanın.**
 
 ## 📁 Proje Yapısı
 
@@ -152,13 +152,19 @@ lib/
 Projeyi bilgisayarınıza klonlayın:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/yusa447/burger_house.git
 ```
 
 Proje klasörüne girin:
 
 ```bash
 cd burger_house
+```
+
+Önce Flutter SDK ve Android SDK kurulumunu kontrol edin:
+
+```bash
+flutter doctor
 ```
 
 Flutter paketlerini yükleyin:
@@ -238,8 +244,8 @@ Bu proje;
 - SQLite CRUD işlemleri,
 - transaction kullanımı,
 - mobil sipariş akışı,
-- admin paneli geliştirme ve admin şifresi
+- admin paneli geliştirme ve yerel demo yönetici girişi
 
 konularını uygulamalı olarak göstermek amacıyla hazırlanmıştır.
 
-proje başlangıcı:16.09.2026 - proje bitişi:30.09.2026
+**Proje dönemi:** 16–30 Eylül 2026.
