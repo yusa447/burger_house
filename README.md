@@ -1,54 +1,54 @@
 # 🍔 Burger House — Flutter + SQLite
 
-Burger House, Flutter ile geliştirilmiş ve verilerini yerel SQLite veritabanında saklayan örnek bir mobil yemek sipariş uygulamasıdır.
+Burger House is a sample mobile food ordering app built with Flutter that stores its data in a local SQLite database.
 
-Uygulama; müşteri tarafında ürün listeleme, sepet, teslimat ve sipariş oluşturma akışını; admin tarafında ise ürün ve sipariş yönetimini tek proje içinde sunar.
+The app brings together a customer flow for browsing products, managing a cart, choosing delivery, and placing orders, along with an admin panel for managing products and orders.
 
-> Bu proje eğitim ve portföy amacıyla geliştirilmiştir. Gerçek bir ödeme servisi veya uzak sunucu entegrasyonu içermez.
+> This project was built for learning and portfolio purposes. It does not integrate with a real payment service or a remote server.
 
-## ✨ Özellikler
+## ✨ Features
 
-### 👤 Müşteri Tarafı
+### 👤 Customer Features
 
-- Hamburger, patates, içecek ve sos kategorileri
-- Kategori bazlı ürün listeleme
-- Ürün detay ekranı
-- Ürün adedi seçerek sepete ekleme
-- Sepette ürün miktarı artırma / azaltma
-- Sepetten ürün silme ve sepeti temizleme
-- Toplam sipariş tutarının otomatik hesaplanması
-- Adrese teslim veya **Gel-Al** seçeneği
-- Kapıda kart, kapıda nakit ve demo online kart seçenekleri
-- Form doğrulamaları
-- Siparişin SQLite veritabanına kaydedilmesi
-- Sipariş geçmişinin görüntülenmesi
-- Sipariş detaylarının görüntülenmesi
+- Burger, fries, drink, and sauce categories
+- Product browsing by category
+- Product details screen
+- Quantity selection when adding items to the cart
+- Increase or decrease item quantities in the cart
+- Remove individual items or clear the cart
+- Automatic order total calculation
+- Delivery to an address or **Pickup**
+- Card on delivery, cash on delivery, and demo online card options
+- Form validation
+- Order storage in the SQLite database
+- Order history
+- Order details
 
-### 🛠️ Admin Paneli
+### 🛠️ Admin Panel
 
-- SQLite üzerinde tutulan admin hesabıyla giriş
-- Dashboard üzerinden:
-    - Aktif ürün sayısı
-    - Toplam sipariş sayısı
-    - Aktif sipariş sayısı
-    - Toplam ciro
-- Yeni ürün ekleme
-- Mevcut ürünü düzenleme
-- Ürünü aktif / pasif yapma
-- Ürünleri kategoriye göre filtreleme
-- Siparişleri duruma göre filtreleme
-- Sipariş detaylarını görüntüleme
-- Sipariş durumunu güncelleme
+- Sign in with an admin account stored in SQLite
+- Dashboard showing:
+    - Number of active products
+    - Total number of orders
+    - Number of active orders
+    - Total revenue
+- Add new products
+- Edit existing products
+- Activate or deactivate products
+- Filter products by category
+- Filter orders by status
+- View order details
+- Update order status
 
-Sipariş durumları:
+Order statuses:
 
-- Alındı
-- Hazırlanıyor
-- Yola Çıktı
-- Teslim Edildi
-- İptal Edildi
+- Received
+- Preparing
+- Out for delivery
+- Delivered
+- Canceled
 
-## 🧰 Kullanılan Teknolojiler
+## 🧰 Tech Stack
 
 - **Flutter**
 - **Dart**
@@ -57,13 +57,13 @@ Sipariş durumları:
 - **path**
 - **Material Design**
 
-Proje Dart SDK için aşağıdaki sürüm aralığını kullanır:
+The project uses the following Dart SDK version range:
 
 ```text
 >=3.5.0 <4.0.0
 ```
 
-Temel bağımlılıklar:
+Core dependencies:
 
 ```yaml
 dependencies:
@@ -74,37 +74,37 @@ dependencies:
   path: ^1.9.1
 ```
 
-## 🗄️ Veritabanı
+## 🗄️ Database
 
-Uygulama ilk çalıştırıldığında `burger_house.db` isimli SQLite veritabanı otomatik olarak oluşturulur.
+The app automatically creates the SQLite database `burger_house.db` on first launch.
 
-Kullanılan tablolar:
+Database tables:
 
-| Tablo | Açıklama |
+| Table | Description |
 |---|---|
-| `products` | Ürün adı, açıklama, kategori, fiyat ve aktiflik bilgisi |
-| `orders` | Müşteri, teslimat, ödeme, toplam tutar ve sipariş durumu |
-| `order_items` | Sipariş içerisindeki ürün satırları |
-| `admins` | Demo admin kullanıcı bilgileri |
+| `products` | Product name, description, category, price, and active status |
+| `orders` | Customer, delivery, payment, total amount, and order status |
+| `order_items` | Individual product line items in an order |
+| `admins` | Demo admin account details |
 
-Sipariş oluşturma işlemi transaction içerisinde gerçekleştirilir. Sipariş üst bilgisi `orders`, ürün satırları ise `order_items` tablosuna kaydedilir.
+The app creates each order in a transaction. The order header is stored in `orders` and its line items in `order_items`.
 
-## 🔐 Demo Admin Girişi
+## 🔐 Demo Admin Sign-In
 
 ```text
-Kullanıcı adı: admin
-Şifre: 1234
+Username: admin
+Password: 1234
 ```
 
-> Admin bilgileri yalnızca demo amacıyla yerel SQLite veritabanında tutulmaktadır. Gerçek bir uygulamada parola hashleme ve güvenli kimlik doğrulama kullanılmalıdır.
+> The admin credentials are stored in local SQLite for demonstration purposes only. A production application should use password hashing and secure authentication.
 
-## 💳 Ödeme Hakkında
+## 💳 Payments
 
-`Online Kart` seçeneği yalnızca demo amaçlı form doğrulaması içerir.
+The `Online Kart` (Online Card) option provides form validation for demonstration purposes only.
 
-Kart numarası, son kullanma tarihi ve CVV bilgileri SQLite veritabanına kaydedilmez ve gerçek bir ödeme sağlayıcısına gönderilmez. **Gerçek kart veya kişisel iletişim bilgileri girmeyin; yalnızca örnek test verileri kullanın.**
+The app does not store card numbers, expiration dates, or CVVs in SQLite or send them to a real payment provider. **Use sample test data only. Do not enter real card or personal contact information.**
 
-## 📁 Proje Yapısı
+## 📁 Project Structure
 
 ```text
 lib/
@@ -147,39 +147,39 @@ lib/
 └── main.dart
 ```
 
-## 🚀 Kurulum ve Çalıştırma
+## 🚀 Setup and Running
 
-Projeyi bilgisayarınıza klonlayın:
+Clone the repository:
 
 ```bash
 git clone https://github.com/yusa447/burger_house.git
 ```
 
-Proje klasörüne girin:
+Open the project directory:
 
 ```bash
 cd burger_house
 ```
 
-Önce Flutter SDK ve Android SDK kurulumunu kontrol edin:
+Check your Flutter SDK and Android SDK installations:
 
 ```bash
 flutter doctor
 ```
 
-Flutter paketlerini yükleyin:
+Install the Flutter packages:
 
 ```bash
 flutter pub get
 ```
 
-Bağlı cihazları kontrol edin:
+Check the available devices:
 
 ```bash
 flutter devices
 ```
 
-Ardından Android emülatörünü veya fiziksel Android cihazınızı seçerek uygulamayı çalıştırın:
+Select an Android emulator or a physical Android device and run the app:
 
 ```bash
 flutter run
@@ -187,65 +187,63 @@ flutter run
 
 ### Android Studio
 
-1. Projeyi Android Studio ile açın.
-2. Üst menüden bir **Android Emulator** veya fiziksel Android cihaz seçin.
-3. `lib/main.dart` dosyasını çalıştırın.
+1. Open the project in Android Studio.
+2. Select an **Android Emulator** or a physical Android device from the top menu.
+3. Run `lib/main.dart`.
 
-> Proje Android odaklıdır. Cihaz seçiminde **Windows (desktop)** yerine Android Emulator seçilmelidir.
+> The project targets Android. Select an Android emulator instead of **Windows (desktop)** in the device picker.
 
-## 🧪 Test
+## 🧪 Testing
 
-Projede `Product` modelinin SQLite map dönüşümünü kontrol eden örnek bir unit test bulunmaktadır.
+The project includes a sample unit test for the `Product` model's SQLite map conversion.
 
-Testleri çalıştırmak için:
+Run the tests:
 
 ```bash
 flutter test
 ```
 
-## 🧠 Uygulama Akışı
+## 🧠 Application Flow
 
 ```text
-Ana Sayfa
+Home
    │
-   ├── Ürün Kategorileri
-   │      └── Ürün Detayı
-   │             └── Sepete Ekle
+   ├── Product Categories
+   │      └── Product Details
+   │             └── Add to Cart
    │
-   ├── Sepet
-   │      └── Teslimat ve Ödeme
-   │             └── Sipariş Oluştur
+   ├── Cart
+   │      └── Delivery and Payment
+   │             └── Place Order
    │                    └── SQLite
    │
-   ├── Sipariş Geçmişi
+   ├── Order History
    │
-   └── Admin Girişi
+   └── Admin Sign-In
           └── Admin Dashboard
-                 ├── Ürün Yönetimi
-                 └── Sipariş Yönetimi
+                 ├── Product Management
+                 └── Order Management
 ```
 
-## 📌 Notlar
+## 📌 Notes
 
-- Veriler cihaz üzerindeki SQLite veritabanında tutulur.
-- Firebase, harici backend veya uzak veritabanı kullanılmaz.
-- Uygulama açıldığında örnek ürünler otomatik olarak oluşturulur.
-- State yönetimi proje içinde `ChangeNotifier` tabanlı `AppState` / `AppScope` yapısıyla gerçekleştirilir.
-- Proje koyu tema ağırlıklı bir Material arayüz kullanır.
+- The app stores data in an on-device SQLite database.
+- It uses no Firebase, external backend, or remote database.
+- The app automatically creates sample products on launch.
+- State management uses the `ChangeNotifier`-based `AppState` / `AppScope` structure.
+- The app uses a predominantly dark Material interface.
 
-## 👨‍💻 Geliştirme Amacı
+## 👨‍💻 Development Goals
 
-Bu proje;
+This project demonstrates hands-on experience with:
 
-- Flutter ekran geliştirme,
-- widget yapısı,
-- state yönetimi,
-- form validasyonu,
-- SQLite CRUD işlemleri,
-- transaction kullanımı,
-- mobil sipariş akışı,
-- admin paneli geliştirme ve yerel demo yönetici girişi
+- Building Flutter screens
+- Organizing widgets
+- Managing state
+- Validating forms
+- Performing SQLite CRUD operations
+- Using transactions
+- Building a mobile ordering flow
+- Developing an admin panel with local demo sign-in
 
-konularını uygulamalı olarak göstermek amacıyla hazırlanmıştır.
-
-**Proje dönemi:** 16–30 Eylül 2026.
+**Project period:** September 16–30, 2026.
